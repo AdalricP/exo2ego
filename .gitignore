@@ -1,0 +1,27 @@
+# outputs / intermediates
+out/
+data/egoexo/
+checkpoints/
+third_party/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# media (keep small test clips out of git by default)
+data/*.mp4
+data/*.MP4
+*.ply
+*.npz
+
+# os
+.DS_Store
+
+# local RunPod compute endpoint (per-machine; holds a proxy URL + optional token)
+remote.json
+
+# env vars
+.env

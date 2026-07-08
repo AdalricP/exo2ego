@@ -1,0 +1,48 @@
+# =============================================================================
+# exo2ego requirements
+# Versions/APIs verified against upstream repos (see CLAUDE.md "Verified APIs").
+# NOTE: VGGT and Depth-Anything-V2 are SOURCE installs, not PyPI packages.
+#       See setup.sh for the clone + checkpoint steps. Do not `pip install vggt`.
+# =============================================================================
+
+# --- Core ---
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0,<2.0          # <2.0: several CUDA wheels still ABI-pinned to numpy 1.x
+scipy>=1.10.0
+
+# --- 3D rendering ---
+# gsplat: rasterization() verified. Build needs CUDA toolkit matching torch.
+gsplat>=1.3.0
+
+# --- Monocular depth fallback (Depth-Anything-V2) ---
+# The `depth_anything_v2` package is NOT on PyPI; cloned via setup.sh.
+# These are its runtime deps:
+transformers>=4.36.0
+einops>=0.7.0
+
+# --- Gap-fill (SDXL-inpainting) ---
+diffusers>=0.27.0
+accelerate>=0.27.0
+safetensors>=0.4.0
+
+# --- Dashboard / UI ---
+rerun-sdk>=0.16.0
+viser>=1.0.0          # interactive 3D scene + placeable camera
+gradio>=4.44          # web app front-end
+h5py>=3.8.0           # EgoExOR H5 reader
+
+# --- Remote compute server (offload VGGT + gsplat to this pod over HTTP) ---
+fastapi>=0.110.0
+uvicorn>=0.29.0
+
+# --- Media / IO ---
+opencv-python>=4.8.0
+Pillow>=10.0.0
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.8
+
+# --- Utilities ---
+tqdm>=4.65.0
+pyyaml>=6.0
+huggingface-hub>=0.20.0

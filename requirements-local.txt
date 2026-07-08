@@ -1,0 +1,35 @@
+# macOS / CPU-MPS local subset — for testing the monocular -> CPU-render -> dashboard
+# path on a Mac with no CUDA. Excludes gsplat (CUDA-only; use requirements.txt on the
+# RunPod box). SDXL/VGGT weights download on first use, not here.
+torch>=2.1.0
+torchvision>=0.16.0
+numpy<2.0
+scipy>=1.10.0
+
+# monocular depth fallback (Depth-Anything-V2 runtime deps)
+transformers>=4.36.0
+einops>=0.7.0
+
+# gap-fill (package only; model pulled on demand). Runs slow on MPS, fine for a smoke test.
+diffusers>=0.27.0
+accelerate>=0.27.0
+safetensors>=0.4.0
+
+# dashboard
+rerun-sdk>=0.16.0
+
+# media / io
+opencv-python>=4.8.0
+Pillow>=10.0.0
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.8
+
+# utils
+tqdm>=4.65.0
+pyyaml>=6.0
+huggingface-hub>=0.20.0
+
+# app / GUI front-end (web app). 4.44.x is the last line supporting Python 3.9.
+gradio>=4.44,<5
+# interactive 3D scene viewer + placeable camera
+viser>=1.0.0

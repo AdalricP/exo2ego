@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# exo2ego launcher.
+#   ./gui                 -> launch the web app (upload + live), opens the browser
+#   ./gui view [file.rrd] -> open the 3D scene in the rerun viewer (default out/session.rrd)
+#   ./gui <run.py args>   -> pass straight through to the CLI pipeline
+# Example: ./gui --mode upload --input data/exo.mp4
+set -euo pipefail
+cd "$(dirname "$0")"
+
+PY=.venv/bin/python
+if [ ! -x "$PY" ]; then
+  echo "No venv found at .venv — create it first:"
+  echo "    python3 -m venv .venv && .venv/bin/pip install -r requirements-local.txt gradio"
+  exit 1
+fi
+
+case "${1:-app}" in
+  app)
+    echo "Starting exo2ego app at http://127.0.0.1:7860 (Ctrl-C to stop)…"
+    exec "$PY" app.py ;;
+  scene)
+    # interactive 3D scene + placeable camera (viser)
+    shift
+    echo "Starting interactive scene at http://127.0.0.1:8080 (Ctrl-C to stop)…"
+    exec "$PY" viewer.py "$@" ;;
+  view)
+    exec .venv/bin/rerun "${2:-out/session.rrd}" ;;
+  *)
+    exec "$PY" run.py "$@" ;;
+esac
